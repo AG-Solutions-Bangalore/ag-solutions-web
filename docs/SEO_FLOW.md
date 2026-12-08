@@ -613,7 +613,7 @@ User ke screenshot mein dikhe values exactly match karte hain actual schema outp
 | `telephone` | "+91-8867171060" | Same |
 | `email` | "info@ag-solutions.in" | Same |
 | `address` | Jayanagara 9th Block, Bengaluru, Karnataka, 560069, IN | Same |
-| `sameAs[0]` | `linkedin.com/in/ag-solutions-2b1b50422/` | Updated in this session (was `...-104223427`) |
+| `sameAs[0]` | `linkedin.com/in/ag-solutions-9870b9455/` | Updated in this session (was `...-104223427`) |
 | `sameAs[1]` | facebook.com/profile.php?id=61591878191618 | Same |
 | `sameAs[2]` | instagram.com/ag_solutions_official/ | Same |
 | `priceRange` | "Contact for pricing" | `reviewAttacher.ts` |

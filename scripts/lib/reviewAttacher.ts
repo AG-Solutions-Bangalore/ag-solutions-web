@@ -36,7 +36,7 @@ export function attachReviewsToEntity(
       addressCountry: "IN",
     },
     sameAs: [
-      "https://www.linkedin.com/in/ag-solutions-2b1b50422/",
+      "https://www.linkedin.com/in/ag-solutions-9870b9455/",
       "https://www.facebook.com/profile.php?id=61591878191618",
       "https://www.instagram.com/ag_solutions_official/",
     ],
