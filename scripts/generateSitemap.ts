@@ -48,8 +48,10 @@ export async function generateSitemap(): Promise<{ totalUrls: number; entries: S
 
 // CLI Execution Entrypoint
 if (process.argv[1] && process.argv[1].endsWith("generateSitemap.ts")) {
-  generateSitemap().catch((err) => {
-    console.error("❌ Dynamic sitemap generation failed:", err);
-    process.exit(1);
-  });
+  generateSitemap()
+    .then(() => process.exit(0))
+    .catch((err) => {
+      console.error("❌ Dynamic sitemap generation failed:", err);
+      process.exit(1);
+    });
 }

@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "bun scripts/generateSitemap.ts && tsc -b && vite build && bun scripts/prerenderSeo.ts",
+    "build": "tsc -b && vite build && bun scripts/prerenderSeo.ts",
     "lint": "eslint .",
     "preview": "serve -s dist -l 4173",
     "serve": "serve -s dist -l 4173",

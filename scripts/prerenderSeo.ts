@@ -37,15 +37,18 @@ export async function prerenderAllRoutes(): Promise<void> {
   console.log("🚀 Starting Dynamic SSG Pre-Rendering & Schema Injection...");
 
   // ── 1. Static routes (from per-perspective route modules) ───────────
-  for (const [route, baseSeo] of Object.entries(BASE_ROUTES_CONFIG)) {
-    let schemas = [...baseSeo.schemas];
+  const staticResults = await Promise.all(
+    Object.entries(BASE_ROUTES_CONFIG).map(async ([route, baseSeo]) => {
+      const [dynamicFaq, apiReviews] = await Promise.all([
+        fetchDynamicFAQs(route),
+        fetchDynamicReviews(route, baseSeo.maxReviews),
+      ]);
+      return { route, baseSeo, dynamicFaq, apiReviews };
+    })
+  );
 
-    // Always check the testimonial API so the build report reflects every
-    // page's available reviews, even where Google review markup is ineligible.
-    const [dynamicFaq, apiReviews] = await Promise.all([
-      fetchDynamicFAQs(route),
-      fetchDynamicReviews(route, baseSeo.maxReviews),
-    ]);
+  for (const { route, baseSeo, dynamicFaq, apiReviews } of staticResults) {
+    let schemas = [...baseSeo.schemas];
     if (dynamicFaq) schemas.push(dynamicFaq);
 
     const structuredReviews = apiReviews;
@@ -93,7 +96,9 @@ export async function prerenderAllRoutes(): Promise<void> {
   }
 }
 
-prerenderAllRoutes().catch((err) => {
-  console.error("❌ Pre-rendering failed:", err);
-  process.exit(1);
-});
+prerenderAllRoutes()
+  .then(() => process.exit(0))
+  .catch((err) => {
+    console.error("❌ Pre-rendering failed:", err);
+    process.exit(1);
+  });
