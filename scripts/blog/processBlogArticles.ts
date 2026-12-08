@@ -19,12 +19,18 @@ export async function processBlogArticles(baseHtml: string): Promise<number> {
     const blogPosts = await fetchLiveBlogArticles();
     console.log(`\n📚 Pre-rendering ${blogPosts.length} Dynamic Blog Articles...`);
 
-    for (const blog of blogPosts) {
-      const slug = blog.url.split("/blogs/")[1] || "";
+    const blogDetails = await Promise.all(
+      blogPosts.map(async (blog) => {
+        const slug = blog.url.split("/blogs/")[1] || "";
+        const detail = slug ? await fetchBlogDetail(slug) : null;
+        return { blog, slug, detail };
+      })
+    );
+
+    for (const { blog, slug, detail } of blogDetails) {
       if (!slug) continue;
 
       const blogRoute = `/blogs/${slug}`;
-      const detail = await fetchBlogDetail(slug);
       const detailBlog = detail?.data;
 
       const blogTitle =
