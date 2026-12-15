@@ -89,6 +89,14 @@ export function BlogDetailPage() {
       .filter((f) => f.question && f.answer);
   }, [blogData, blog]);
 
+  // Post-process the article body so every <a>/<img> has a `title` attribute
+  // (the upstream CMS sometimes omits them, which leaves SEO crawlers and
+  // image rich-results without hover-tooltips or alt fallbacks).
+  const annotatedBodyHtml = useMemo(
+    () => (blog ? annotateBlogHtml(blog.blog_description || blog.blog_short_description) : ""),
+    [blog]
+  );
+
   // Error State
   if (error) {
     return (
@@ -139,14 +147,6 @@ export function BlogDetailPage() {
   const headerImageUrl = blog.blog_banner_image
     ? `${blogBaseUrl}${blog.blog_banner_image}`
     : getImageUrl("/images/laptop.webp");
-
-  // Post-process the article body so every <a>/<img> has a `title` attribute
-  // (the upstream CMS sometimes omits them, which leaves SEO crawlers and
-  // image rich-results without hover-tooltips or alt fallbacks).
-  const annotatedBodyHtml = useMemo(
-    () => annotateBlogHtml(blog.blog_description || blog.blog_short_description),
-    [blog.blog_description, blog.blog_short_description]
-  );
 
   return (
     <>
