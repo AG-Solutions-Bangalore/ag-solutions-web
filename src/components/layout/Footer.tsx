@@ -31,7 +31,7 @@ const productLinks = [
 
 const socialLinks = [
     {
-        href: "https://www.linkedin.com/in/ag-solutions-9870b9455/",
+        href: "https://www.linkedin.com/company/ag-solutions-india/",
         icon: FaLinkedinIn,
         label: "LinkedIn",
         title: "AG Solutions on LinkedIn",
@@ -152,7 +152,7 @@ export function FooterV2() {
                                                 rel="noreferrer"
                                                 title={social.title}
                                                 aria-label={social.label}
-                                                className={`flex h-9 w-9 items-center justify-center rounded-full transition-all duration-300 hover:scale-110 shadow-sm ${social.className}`}
+                                                className={`liquid-glass glass-border flex h-9 w-9 items-center justify-center rounded-full transition-all duration-300 hover:scale-110 ${social.className}`}
                                             >
                                                 <Icon className="h-4 w-4" />
                                             </a>

@@ -528,7 +528,7 @@ export default function ContactPage() {
                 </span>
                 <div className="flex items-center gap-3">
                   <a
-                    href="https://www.linkedin.com/in/ag-solutions-9870b9455/"
+                    href="https://www.linkedin.com/company/ag-solutions-india/"
                     target="_blank"
                     rel="noreferrer"
                     className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0077B5] text-white shadow-xs transition-transform duration-300 hover:scale-110"
